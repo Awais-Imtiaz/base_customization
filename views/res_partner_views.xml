@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_add_missing_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.add.missing.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[hasclass('o_address_type')]" position="before">
+
+                <field name="noclist"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"
+                       widget="many2many_tags"
+                       options="{'no_create_edit': True}"
+                       placeholder="Select all that apply"/>
+
+                <field name="naic_code"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"/>
+
+                <field name="naic_title"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"/>
+
+                <field name="naic_description"
+                       filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"/>
+
+                <!-- Company-only fields -->
+                <field name="legal_name" invisible="not is_company"/>
+                <field name="operation_name" invisible="not is_company"/>
+                <field name="employer_sizeDD"
+                       options="{'no_open': True}"
+                       placeholder="please select"
+                       invisible="not is_company"/>
+
+                <!-- Visible only for companies -->
+                <field name="established_year" invisible="not is_company"/>
+
+                <!-- Visible only for individuals -->
+                <field name="programowner" invisible="is_company"/>
+                <field name="achev_contact_owner" invisible="is_company"/>
+                <field name="date_of_birth" invisible="is_company"/>
+
+                <field name="gender"
+                       widget="radio"
+                       options="{'no_open': True, 'horizontal': true}"
+                       placeholder="please select"
+                       invisible="is_company"/>
+
+                <field name="relationship_to_clientsDD"
+                       options="{'no_open': True}"
+                       placeholder="please select"
+                       invisible="is_company"/>
+
+                <!-- Always visible -->
+                <field name="do_not_contact"
+                       widget="radio"
+                       options="{'horizontal': true}"/>
+
+            </xpath>
+            <xpath expr="//page[@name='internal_notes']" position="after">
+
+                <page name="eo" string="EO">
+                    <group>
+                        <field name="registered_for_EO_employer_EO"
+                               widget="radio"
+                               options="{'no_open': True,'horizontal': true}"
+                               placeholder="please select"/>
+                    </group>
+
+                    <group invisible="registered_for_EO_employer_EO == 'no'">
+                        <field name="cams_id_EO" placeholder="enter CAMS ID"/>
+                        <field name="cams_registration_date_EO" placeholder="Select Date"/>
+                        <field name="status" widget="radio"
+                               options="{'no_open': True,'horizontal': true}"
+                               placeholder="please select"/>
+                        <field name="general_notes_EO" placeholder="General notes..."/>
+                        <field name="guest_speaker" widget="radio"
+                               options="{'no_open': True,'horizontal': true}"
+                               placeholder="please select"/>
+                    </group>
+
+                    <div style="width: 100%;border-top: solid;">
+                        <div style="width: 50%; height: 200px; float: left;">
+                            <group>
+                                <field name="serviceparticipation"
+                                       widget="many2many_tags"
+                                       options="{'color_field': 'color_idx', 'no_create_edit': True}"
+                                       placeholder="Select all that apply"/>
+                            </group>
+                        </div>
+                        <div style="margin-left: 50%; height: 200px;">
+                            <group>
+                                <field name="placement_incentive_serviceparticipation"
+                                       invisible="not serviceparticipation"/>
+                                <field name="cojg_training_serviceparticipation"
+                                       invisible="not serviceparticipation"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <div style="width: 100%;border-top: solid;">
+                        <div style="width: 50%; height: 200px; float: left;">
+                            <group>
+                                <field name="serviceinterest"
+                                       widget="many2many_tags"
+                                       options="{'color_field': 'color_idx', 'no_create_edit': True}"
+                                       placeholder="Select all that apply"/>
+                            </group>
+                        </div>
+                        <div style="margin-left: 50%; height: 200px;">
+                            <group>
+                                <field name="placement_incentive_serviceinterest"
+                                       invisible="not serviceinterest"/>
+                                <!-- you had a duplicate name here in your sample; adjust if needed -->
+                                <field name="cojg_training_serviceinterest"
+                                       invisible="not serviceinterest"/>
+                            </group>
+                        </div>
+                    </div>
+
+                </page>
+                <page name="fundraising" string="Fundraising">
+                    <group>
+                        <group>
+                            <field name="primary_contact_DEIA"/>
+                            <field name="prospects_vs_funders_Fundraising"
+                                   widget="radio"
+                                   options="{'no_open': True,'horizontal': true}"
+                                   placeholder="please select"/>
+                            <field name="date_of_birth_Fundraising" placeholder="Select Date"/>
+                            <field name="gender_Fundraising"
+                                   widget="radio"
+                                   options="{'no_open': True,'horizontal': true}"
+                                   placeholder="please select"/>
+                            <field name="relationship_to_clientsDD_Fundraising"
+                                   options="{'no_open': True}"
+                                   placeholder="please select"/>
+                            <field name="charitable_tax_receipt" placeholder="Please enter"/>
+                            <field name="general_notes_Fundraising" placeholder="General notes..."/>
+                        </group>
+
+                        <group string="History of Client">
+                            <field name="history_of_client_startDate_Fundraising" placeholder="Select Date"/>
+                            <field name="history_of_client_endDate_Fundraising" placeholder="Select Date"/>
+                        </group>
+
+                        <group/>
+
+                        <group string="Constituent Code" priority="1">
+                            <field name="constituent_code_Fundraising" placeholder="Please enter"/>
+                            <field name="constituent_code_startDate_Fundraising" placeholder="Select Start Date"/>
+                            <field name="constituent_code_endDate_Fundraising" placeholder="Select End Date"/>
+                        </group>
+                    </group>
+                </page>
+                <page name="gr" string="GR" groups="achev.group_achev_gr">
+                    <group>
+                        <field name="party_affiliation_GR" options="{'no_open': True}" placeholder="please select"/>
+                        <field name="follow_up_date_GR" placeholder="Select Date"/>
+                        <field name="general_notes_GR" placeholder="General notes..."/>
+                        <field name="government_level_GR" options="{'no_open': True}" placeholder="please select"/>
+                        <field name="jurisdiction_notes_GR" placeholder="General notes..."/>
+                    </group>
+                </page>
+                <page name="DEIA" string="DEIA">
+                    <group>
+                        <field name="primary_contact_DEIA"/>
+                        <field name="number_of_employees_DEIA"/>
+                        <field name="main_contact_DEIA"/>
+                        <field name="ceo_DEIA"/>
+                        <field name="method_of_contact_DEIA" options="{'no_open': True}" placeholder="please select"/>
+                        <field name="prospect_for_DEIA"/>
+                        <field name="relationship_phase_DEIA" options="{'no_open': True}" placeholder="please select"/>
+                        <field name="transactions_DEIA"/>
+                        <field name="documents_url_field_DEIA"
+                               string="Documents Site DEIA"
+                               widget="url"
+                               readonly="1"/>
+                        <field name="bio_DEIA"/>
+                    </group>
+                </page>
+
+            </xpath>
+
+            <xpath expr="//field[@name='website']" position="after">
+                      <field name="lang"/>
+                <field name="active_lang_count" invisible="1"/>
+
+                <label for="lang" invisible="active_lang_count &lt;= 1"/>
+
+                <div class="o_row" invisible="active_lang_count &lt;= 1">
+
+                    <button
+                            type="action"
+                            name="%(base.res_lang_act_window)d"
+                            class="btn-sm btn-link mb4 fa fa-globe"
+                            aria-label="More languages"
+                            groups="base.group_system"
+                            title="More languages"
+                    />
+                </div>
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>
