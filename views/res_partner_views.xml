@@ -6,7 +6,7 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//span[hasclass('o_address_type')]" position="before">
+            <xpath expr="//span[@name='address_name']" position="before">
 
                 <field name="noclist"
                        filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"
@@ -24,31 +24,31 @@
                        filter_domain="['|', '|', ('name', 'ilike', self), ('ref', '=', self), ('code', 'ilike', self)]"/>
 
                 <!-- Company-only fields -->
-                <field name="legal_name" invisible="not is_company"/>
-                <field name="operation_name" invisible="not is_company"/>
+                <field name="legal_name" attrs="{'invisible': [('is_company', '=', False)]}"/>
+                <field name="operation_name" attrs="{'invisible': [('is_company', '=', False)]}"/>
                 <field name="employer_sizeDD"
                        options="{'no_open': True}"
                        placeholder="please select"
-                       invisible="not is_company"/>
+                       attrs="{'invisible': [('is_company', '=', False)]}"/>
 
                 <!-- Visible only for companies -->
-                <field name="established_year" invisible="not is_company"/>
+                <field name="established_year" attrs="{'invisible': [('is_company', '=', False)]}"/>
 
                 <!-- Visible only for individuals -->
-                <field name="programowner" invisible="is_company"/>
-                <field name="achev_contact_owner" invisible="is_company"/>
-                <field name="date_of_birth" invisible="is_company"/>
+                <field name="programowner" attrs="{'invisible': [('is_company', '=', True)]}"/>
+                <field name="achev_contact_owner" attrs="{'invisible': [('is_company', '=', True)]}"/>
+                <field name="date_of_birth" attrs="{'invisible': [('is_company', '=', True)]}"/>
 
                 <field name="gender"
                        widget="radio"
                        options="{'no_open': True, 'horizontal': true}"
                        placeholder="please select"
-                       invisible="is_company"/>
+                       attrs="{'invisible': [('is_company', '=', True)]}"/>
 
                 <field name="relationship_to_clientsDD"
                        options="{'no_open': True}"
                        placeholder="please select"
-                       invisible="is_company"/>
+                       attrs="{'invisible': [('is_company', '=', True)]}"/>
 
                 <!-- Always visible -->
                 <field name="do_not_contact"
@@ -66,7 +66,7 @@
                                placeholder="please select"/>
                     </group>
 
-                    <group invisible="registered_for_EO_employer_EO == 'no'">
+                    <group attrs="{'invisible': [('registered_for_EO_employer_EO', '=', 'no')]}">
                         <field name="cams_id_EO" placeholder="enter CAMS ID"/>
                         <field name="cams_registration_date_EO" placeholder="Select Date"/>
                         <field name="status" widget="radio"
@@ -90,9 +90,9 @@
                         <div style="margin-left: 50%; height: 200px;">
                             <group>
                                 <field name="placement_incentive_serviceparticipation"
-                                       invisible="not serviceparticipation"/>
+                                       attrs="{'invisible': [('serviceparticipation', '=', False)]}"/>
                                 <field name="cojg_training_serviceparticipation"
-                                       invisible="not serviceparticipation"/>
+                                       attrs="{'invisible': [('serviceparticipation', '=', False)]}"/>
                             </group>
                         </div>
                     </div>
@@ -109,10 +109,9 @@
                         <div style="margin-left: 50%; height: 200px;">
                             <group>
                                 <field name="placement_incentive_serviceinterest"
-                                       invisible="not serviceinterest"/>
-                                <!-- you had a duplicate name here in your sample; adjust if needed -->
+                                       attrs="{'invisible': [('serviceinterest', '=', False)]}"/>
                                 <field name="cojg_training_serviceinterest"
-                                       invisible="not serviceinterest"/>
+                                       attrs="{'invisible': [('serviceinterest', '=', False)]}"/>
                             </group>
                         </div>
                     </div>
@@ -182,12 +181,12 @@
             </xpath>
 
             <xpath expr="//field[@name='website']" position="after">
-                      <field name="lang"/>
+                <field name="lang"/>
                 <field name="active_lang_count" invisible="1"/>
 
-                <label for="lang" invisible="active_lang_count &lt;= 1"/>
+                <label for="lang" attrs="{'invisible': [('active_lang_count', '&lt;=', 1)]}"/>
 
-                <div class="o_row" invisible="active_lang_count &lt;= 1">
+                <div class="o_row" attrs="{'invisible': [('active_lang_count', '&lt;=', 1)]}">
 
                     <button
                             type="action"
